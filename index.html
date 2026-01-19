@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gmail Account Creator | Google</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', 'Arial', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .gmail-container {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        /* Google Header */
+        .google-header {
+            padding: 24px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .google-logo {
+            font-size: 32px;
+            font-weight: 500;
+            color: #5f6368;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .google-logo i {
+            color: #4285f4;
+            font-size: 28px;
+        }
+
+        .gmail-title {
+            font-size: 24px;
+            color: #202124;
+            font-weight: 400;
+        }
+
+        .subtitle {
+            color: #5f6368;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        /* Form Container */
+        .form-container {
+            padding: 40px;
+        }
+
+        .input-group {
+            margin-bottom: 24px;
+        }
+
+        .input-label {
+            display: block;
+            color: #202124;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .google-input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            font-size: 16px;
+            color: #202124;
+            transition: border 0.2s;
+        }
+
+        .google-input:focus {
+            border-color: #1a73e8;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+        }
+
+        .google-input::placeholder {
+            color: #80868b;
+        }
+
+        .help-text {
+            color: #5f6368;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .input-row .input-group {
+            flex: 1;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .checkbox-group input {
+            width: 16px;
+            height: 16px;
+        }
+
+        .checkbox-group label {
+            font-size: 13px;
+            color: #5f6368;
+        }
+
+        /* Button */
+        .google-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px 24px;
+            background: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 8px;
+        }
+
+        .google-button:hover {
+            background: #1669d6;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .google-button:active {
+            background: #1557b0;
+        }
+
+        .google-button i {
+            font-size: 16px;
+        }
+
+        /* Process Container */
+        .process-container {
+            display: none;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .process-header {
+            margin-bottom: 30px;
+        }
+
+        .process-title {
+            font-size: 22px;
+            color: #202124;
+            font-weight: 400;
+            margin-bottom: 8px;
+        }
+
+        .process-subtitle {
+            color: #5f6368;
+            font-size: 14px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin: 30px 0 40px;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: #e8f0fe;
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #1a73e8;
+            width: 0%;
+            border-radius: 2px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            color: #5f6368;
+            font-size: 13px;
+        }
+
+        /* Steps */
+        .steps-container {
+            text-align: left;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            background: #f8f9fa;
+            border-left: 4px solid #dadce0;
+            transition: all 0.3s;
+        }
+
+        .step.active {
+            border-left-color: #1a73e8;
+            background: #e8f0fe;
+        }
+
+        .step.completed {
+            border-left-color: #34a853;
+            background: #e6f4ea;
+        }
+
+        .step-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            font-size: 14px;
+            color: #5f6368;
+        }
+
+        .step.active .step-icon {
+            color: #1a73e8;
+        }
+
+        .step.completed .step-icon {
+            color: #34a853;
+        }
+
+        .step-content h4 {
+            color: #202124;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .step-content p {
+            color: #5f6368;
+            font-size: 13px;
+        }
+
+        /* Result Container */
+        .result-container {
+            display: none;
+            padding: 40px;
+        }
+
+        .success-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .success-icon {
+            width: 72px;
+            height: 72px;
+            background: #e6f4ea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: #34a853;
+            font-size: 32px;
+        }
+
+        .success-title {
+            font-size: 24px;
+            color: #202124;
+            font-weight: 400;
+            margin-bottom: 8px;
+        }
+
+        .success-subtitle {
+            color: #5f6368;
+            font-size: 14px;
+        }
+
+        /* Account Details */
+        .account-details {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 24px;
+            margin: 30px 0;
+        }
+
+        .detail-item {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e8eaed;
+        }
+
+        .detail-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .detail-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #5f6368;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .detail-value {
+            font-size: 16px;
+            color: #202124;
+            font-weight: 500;
+            word-break: break-all;
+            font-family: 'Roboto Mono', monospace;
+            padding: 8px 12px;
+            background: white;
+            border-radius: 4px;
+            border: 1px solid #dadce0;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .secondary-button {
+            flex: 1;
+            padding: 12px;
+            background: white;
+            color: #1a73e8;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .secondary-button:hover {
+            background: #f8f9fa;
+            border-color: #c0c0c0;
+        }
+
+        .primary-button {
+            flex: 1;
+            padding: 12px;
+            background: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .primary-button:hover {
+            background: #1669d6;
+        }
+
+        /* Footer */
+        .google-footer {
+            padding: 20px 40px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #5f6368;
+            background: #f8f9fa;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: #5f6368;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #1a73e8;
+            text-decoration: underline;
+        }
+
+        /* Loading animation */
+        .loading-dots {
+            display: inline-block;
+        }
+
+        .loading-dots span {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #5f6368;
+            margin: 0 2px;
+            animation: loading 1.4s infinite ease-in-out both;
+        }
+
+        .loading-dots span:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .loading-dots span:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+        @keyframes loading {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1.0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 520px) {
+            .form-container, .process-container, .result-container {
+                padding: 30px 24px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .google-footer {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="gmail-container">
+        <!-- Google Header -->
+        <div class="google-header">
+            <div class="google-logo">
+                <i class="fab fa-google"></i>
+                <span>Google</span>
+            </div>
+            <h1 class="gmail-title">Create your Gmail account</h1>
+            <p class="subtitle">One account. All of Google working for you.</p>
+        </div>
+
+        <!-- Form Step -->
+        <div class="form-container" id="formStep">
+            <div class="input-group">
+                <label class="input-label" for="userName">What's your name?</label>
+                <div class="input-row">
+                    <div class="input-group">
+                        <input type="text" id="firstName" class="google-input" placeholder="First name">
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="lastName" class="google-input" placeholder="Last name">
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label" for="birthDate">Date of birth</label>
+                <div class="input-row">
+                    <div class="input-group">
+                        <select id="birthMonth" class="google-input">
+                            <option value="">Month</option>
+                            <option value="01">January</option>
+                            <option value="02">February</option>
+                            <option value="03">March</option>
+                            <option value="04">April</option>
+                            <option value="05">May</option>
+                            <option value="06">June</option>
+                            <option value="07">July</option>
+                            <option value="08">August</option>
+                            <option value="09">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="birthDay" class="google-input" placeholder="Day" min="1" max="31">
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="birthYear" class="google-input" placeholder="Year" min="1900" max="2023">
+                    </div>
+                </div>
+                <p class="help-text">To sign up for Google services, you must meet age requirements</p>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label" for="gender">Gender</label>
+                <select id="gender" class="google-input">
+                    <option value="">Select gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Rather not say</option>
+                    <option value="custom">Custom</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label" for="usernameChoice">Choose your username</label>
+                <input type="text" id="usernameChoice" class="google-input" placeholder="Desired username">
+                <p class="help-text">You can use letters, numbers, and periods</p>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="includeNumbers" checked>
+                    <label for="includeNumbers">Include numbers in username</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="includeBirthYear">
+                    <label for="includeBirthYear">Include birth year in username</label>
+                </div>
+            </div>
+
+            <button class="google-button" id="createAccountBtn">
+                <i class="fas fa-user-plus"></i>
+                Create Gmail account
+            </button>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <p style="color: #5f6368; font-size: 13px;">
+                    <i class="fas fa-shield-alt"></i>
+                    Your account is protected by Google's security
+                </p>
+            </div>
+        </div>
+
+        <!-- Process Step -->
+        <div class="process-container" id="processStep">
+            <div class="process-header">
+                <h2 class="process-title">Creating your Gmail account</h2>
+                <p class="process-subtitle">This will only take a moment</p>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text">
+                    <span>Starting</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+            </div>
+
+            <div class="steps-container">
+                <div class="step active" id="step1">
+                    <div class="step-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="step-content">
+                        <h4>Verifying your information</h4>
+                        <p>Checking name availability</p>
+                    </div>
+                </div>
+
+                <div class="step" id="step2">
+                    <div class="step-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="step-content">
+                        <h4>Creating email address</h4>
+                        <p>Generating unique Gmail address</p>
+                    </div>
+                </div>
+
+                <div class="step" id="step3">
+                    <div class="step-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="step-content">
+                        <h4>Setting up security</h4>
+                        <p>Generating secure password</p>
+                    </div>
+                </div>
+
+                <div class="step" id="step4">
+                    <div class="step-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="step-content">
+                        <h4>Configuring account</h4>
+                        <p>Setting up Google services</p>
+                    </div>
+                </div>
+
+                <div class="step" id="step5">
+                    <div class="step-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="step-content">
+                        <h4>Finalizing</h4>
+                        <p>Completing setup process</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <p style="color: #5f6368; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                    <i class="fas fa-sync-alt fa-spin"></i>
+                    <span>Processing<span class="loading-dots"><span>.</span><span>.</span><span>.</span></span></span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Result Step -->
+        <div class="result-container" id="resultStep">
+            <div class="success-header">
+                <div class="success-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h2 class="success-title">Your Gmail is ready</h2>
+                <p class="success-subtitle">Welcome to Google's ecosystem</p>
+            </div>
+
+            <div class="account-details">
+                <div class="detail-item">
+                    <div class="detail-label">
+                        <i class="fas fa-user"></i>
+                        <span>Account Information</span>
+                    </div>
+                    <div class="detail-value" id="accountName">John Doe</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">
+                        <i class="fas fa-envelope"></i>
+                        <span>Your new Gmail address</span>
+                    </div>
+                    <div class="detail-value" id="gmailAddress">user@gmail.com</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">
+                        <i class="fas fa-lock"></i>
+                        <span>Your secure password</span>
+                    </div>
+                    <div class="detail-value" id="gmailPassword">••••••••••</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">
+                        <i class="fas fa-birthday-cake"></i>
+                        <span>Date of Birth</span>
+                    </div>
+                    <div class="detail-value" id="accountBirth">January 1, 1990</div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="secondary-button" onclick="copyCredentials()">
+                    <i class="far fa-copy"></i>
+                    Copy credentials
+                </button>
+                <button class="primary-button" onclick="createAnother()">
+                    <i class="fas fa-plus"></i>
+                    Create another
+                </button>
+            </div>
+
+            <div style="margin-top: 30px; padding: 16px; background: #e8f0fe; border-radius: 8px;">
+                <p style="color: #1a73e8; font-size: 13px; display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Save these credentials securely. You'll need them to sign in.</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="google-footer">
+            <div class="footer-links">
+                <a href="#">Help</a>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+            </div>
+            <div class="footer-copyright">
+                © 2023 Google LLC
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const formStep = document.getElementById('formStep');
+        const processStep = document.getElementById('processStep');
+        const resultStep = document.getElementById('resultStep');
+        const createAccountBtn = document.getElementById('createAccountBtn');
+        const progressFill = document.getElementById('progressFill');
+        const progressPercent = document.getElementById('progressPercent');
+        
+        // Step elements
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const step3 = document.getElementById('step3');
+        const step4 = document.getElementById('step4');
+        const step5 = document.getElementById('step5');
+        
+        // Result elements
+        const accountName = document.getElementById('accountName');
+        const gmailAddress = document.getElementById('gmailAddress');
+        const gmailPassword = document.getElementById('gmailPassword');
+        const accountBirth = document.getElementById('accountBirth');
+
+        // Create account function
+        createAccountBtn.addEventListener('click', function() {
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const birthMonth = document.getElementById('birthMonth').value;
+            const birthDay = document.getElementById('birthDay').value;
+            const birthYear = document.getElementById('birthYear').value;
+            const gender = document.getElementById('gender').value;
+            const usernameChoice = document.getElementById('usernameChoice').value.trim();
+            const includeNumbers = document.getElementById('includeNumbers').checked;
+            const includeBirthYear = document.getElementById('includeBirthYear').checked;
+            
+            // Validate inputs
+            if (!firstName || !lastName) {
+                alert("Please enter your first and last name.");
+                if (!firstName) document.getElementById('firstName').focus();
+                else document.getElementById('lastName').focus();
+                return;
+            }
+            
+            if (!birthMonth || !birthDay || !birthYear) {
+                alert("Please enter your complete date of birth.");
+                if (!birthMonth) document.getElementById('birthMonth').focus();
+                else if (!birthDay) document.getElementById('birthDay').focus();
+                else document.getElementById('birthYear').focus();
+                return;
+            }
+            
+            if (!gender) {
+                alert("Please select your gender.");
+                document.getElementById('gender').focus();
+                return;
+            }
+            
+            if (parseInt(birthYear) < 1900 || parseInt(birthYear) > 2023) {
+                alert("Please enter a valid birth year (1900-2023).");
+                document.getElementById('birthYear').focus();
+                return;
+            }
+            
+            if (parseInt(birthDay) < 1 || parseInt(birthDay) > 31) {
+                alert("Please enter a valid day (1-31).");
+                document.getElementById('birthDay').focus();
+                return;
+            }
+            
+            // Prepare user data
+            const userData = {
+                firstName,
+                lastName,
+                birthMonth,
+                birthDay,
+                birthYear,
+                gender,
+                usernameChoice,
+                includeNumbers,
+                includeBirthYear
+            };
+            
+            // Show process step
+            formStep.style.display = 'none';
+            processStep.style.display = 'block';
+            
+            // Start the account creation process
+            startAccountCreation(userData);
+        });
+
+        // Account creation process
+        function startAccountCreation(userData) {
+            let progress = 0;
+            const steps = [step1, step2, step3, step4, step5];
+            let currentStep = 0;
+            
+            // Function to update progress
+            function updateProgress() {
+                progress += Math.random() * 15 + 5; // Random increment
+                if (progress > 100) progress = 100;
+                
+                progressFill.style.width = progress + '%';
+                progressPercent.textContent = Math.round(progress) + '%';
+                
+                // Update active step based on progress
+                if (progress >= 20 && currentStep < 1) {
+                    steps[currentStep].classList.remove('active');
+                    steps[currentStep].classList.add('completed');
+                    currentStep = 1;
+                    steps[currentStep].classList.add('active');
+                }
+                if (progress >= 40 && currentStep < 2) {
+                    steps[currentStep].classList.remove('active');
+                    steps[currentStep].classList.add('completed');
+                    currentStep = 2;
+                    steps[currentStep].classList.add('active');
+                }
+                if (progress >= 60 && currentStep < 3) {
+                    steps[currentStep].classList.remove('active');
+                    steps[currentStep].classList.add('completed');
+                    currentStep = 3;
+                    steps[currentStep].classList.add('active');
+                }
+                if (progress >= 80 && currentStep < 4) {
+                    steps[currentStep].classList.remove('active');
+                    steps[currentStep].classList.add('completed');
+                    currentStep = 4;
+                    steps[currentStep].classList.add('active');
+                }
+                
+                // If not finished, continue progress
+                if (progress < 100) {
+                    setTimeout(updateProgress, 300 + Math.random() * 400);
+                } else {
+                    // Process complete, generate account
+                    setTimeout(() => {
+                        generateGmailAccount(userData);
+                    }, 800);
+                }
+            }
+            
+            // Start progress
+            setTimeout(updateProgress, 500);
+        }
+
+        // Generate Gmail account
+        function generateGmailAccount(userData) {
+            const { firstName, lastName, birthMonth, birthDay, birthYear, usernameChoice, includeNumbers, includeBirthYear } = userData;
+            
+            // Clean names for email
+            const cleanFirstName = firstName.toLowerCase().replace(/[^a-z]/g, '');
+            const cleanLastName = lastName.toLowerCase().replace(/[^a-z]/g, '');
+            
+            // Month names for display
+            const monthNames = ["January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"];
+            
+            // Generate username based on user choice
+            let username;
+            if (usernameChoice) {
+                username = usernameChoice.toLowerCase().replace(/[^a-z0-9.]/g, '');
+            } else {
+                // Generate default username
+                const firstInitial = cleanFirstName.charAt(0);
+                username = firstInitial + cleanLastName;
+            }
+            
+            // Add numbers if requested
+            if (includeNumbers) {
+                const randomNum = Math.floor(100 + Math.random() * 900);
+                username += randomNum;
+            }
+            
+            // Add birth year if requested
+            if (includeBirthYear) {
+                username += birthYear.slice(-2); // Last 2 digits of birth year
+            }
+            
+            // Generate email
+            const email = `${username}@gmail.com`;
+            
+            // Generate realistic password
+            const password = generateGoogleStylePassword();
+            
+            // Format birth date for display
+            const birthMonthName = monthNames[parseInt(birthMonth) - 1];
+            const formattedBirth = `${birthMonthName} ${birthDay}, ${birthYear}`;
+            
+            // Show result
+            processStep.style.display = 'none';
+            resultStep.style.display = 'block';
+            
+            // Display credentials
+            accountName.textContent = `${firstName} ${lastName}`;
+            gmailAddress.textContent = email;
+            gmailPassword.textContent = password;
+            accountBirth.textContent = formattedBirth;
+        }
+
+        // Generate Google-style password
+        function generateGoogleStylePassword() {
+            const words = [
+                'sunny', 'mountain', 'river', 'forest', 'ocean', 'valley', 
+                'cloud', 'star', 'planet', 'galaxy', 'comet', 'horizon',
+                'sunset', 'rainbow', 'thunder', 'lightning', 'breeze'
+            ];
+            const numbers = '0123456789';
+            const symbols = '@#$%&!';
+            
+            const randomWord = words[Math.floor(Math.random() * words.length)];
+            const randomNum = numbers[Math.floor(Math.random() * numbers.length)] + 
+                             numbers[Math.floor(Math.random() * numbers.length)];
+            const randomSymbol = symbols[Math.floor(Math.random() * symbols.length)];
+            const randomWord2 = words[Math.floor(Math.random() * words.length)];
+            
+            // Capitalize first word
+            const capitalizedWord = randomWord.charAt(0).toUpperCase() + randomWord.slice(1);
+            
+            return `${capitalizedWord}${randomNum}${randomSymbol}${randomWord2}`;
+        }
+
+        // Copy credentials
+        function copyCredentials() {
+            const name = accountName.textContent;
+            const email = gmailAddress.textContent;
+            const password = gmailPassword.textContent;
+            const birth = accountBirth.textContent;
+            
+            const text = `Gmail Account Created Successfully!\n\nName: ${name}\nEmail: ${email}\nPassword: ${password}\nDate of Birth: ${birth}\n\nKeep these credentials safe. You can use them to sign in to Gmail and all Google services.`;
+            
+            navigator.clipboard.writeText(text)
+                .then(() => {
+                    // Show success message
+                    const copyBtn = document.querySelector('.secondary-button');
+                    const originalText = copyBtn.innerHTML;
+                    
+                    copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                    copyBtn.style.background = '#e6f4ea';
+                    copyBtn.style.color = '#34a853';
+                    copyBtn.style.borderColor = '#34a853';
+                    
+                    setTimeout(() => {
+                        copyBtn.innerHTML = originalText;
+                        copyBtn.style.background = '';
+                        copyBtn.style.color = '';
+                        copyBtn.style.borderColor = '';
+                    }, 2000);
+                })
+                .catch(err => {
+                    console.error('Copy failed: ', err);
+                    alert("Could not copy. Please select and copy manually.");
+                });
+        }
+
+        // Create another account
+        function createAnother() {
+            // Reset everything
+            resultStep.style.display = 'none';
+            formStep.style.display = 'block';
+            
+            // Reset form
+            document.getElementById('firstName').value = '';
+            document.getElementById('lastName').value = '';
+            document.getElementById('birthMonth').value = '';
+            document.getElementById('birthDay').value = '';
+            document.getElementById('birthYear').value = '';
+            document.getElementById('gender').value = '';
+            document.getElementById('usernameChoice').value = '';
+            document.getElementById('includeNumbers').checked = true;
+            document.getElementById('includeBirthYear').checked = false;
+            
+            document.getElementById('firstName').focus();
+            
+            // Reset progress
+            progressFill.style.width = '0%';
+            progressPercent.textContent = '0%';
+            
+            // Reset steps
+            [step1, step2, step3, step4, step5].forEach(step => {
+                step.classList.remove('active', 'completed');
+            });
+            step1.classList.add('active');
+        }
+
+        // Allow pressing Enter to submit on last input
+        document.getElementById('usernameChoice').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                createAccountBtn.click();
+            }
+        });
+
+        // Initialize - focus on first input
+        document.getElementById('firstName').focus();
+    </script>
+</body>
+</html>
